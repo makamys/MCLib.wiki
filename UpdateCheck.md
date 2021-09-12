@@ -17,7 +17,8 @@ Use `MCLibModules.updateCheckAPI`'s methods to register update check tasks befor
 
 ## Example
 ```java
-static {
+@EventHandler
+public void onConstruction(FMLConstructionEvent event) {
 	MCLib.init();
 }
 
