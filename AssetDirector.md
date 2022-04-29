@@ -1,0 +1,28 @@
+AssetDirector is a library module that can be used to download Mojang's assets and Minecraft jars directly off their servers, allowing use and redistribution of things like sounds without EULA worries. It was created to let mods like [Et Futurum Requiem](https://github.com/Roadhog360/Et-Futurum-Requiem) use assets from other versions of the game without having to embed them in the jar, saving bandwidth and storage space.
+
+### Directory
+
+By default, AssetDirector will create an `asset_director` directory inside the `assets` directory of your launcher, and use it for storage. This can be overridden by setting the `minecraft.sharedDataDir` JVM flag or the `MINECRAFT_SHARED_DATA_DIR` environmental variable.
+
+To be exact, AssetDirector will use the first directory matched in this list:
+  * `<minecraft.sharedDataDir>/asset_director`, if the `minecraft.sharedDataDir` JVM argument is set.
+  * `$MINECRAFT_SHARED_DATA_DIR/asset_director`, if the `MINECRAFT_SHARED_DATA_DIR` environmental variable is set.
+  * `<launcher's assets dir>/../asset_director` if the legacy launcher is used. (This is a workaround for it deleting extra files from the assets directory.)
+  * Otherwise, `<launcher's assets dir>/asset_director` is used.
+
+The directory used will be printed in the log during startup.
+#### Example
+```
+[19:52:19] [Client thread/INFO] [AssetDirector/]: Using directory C:\Users\(You)\AppData\Roaming\.minecraft\assets\asset_director
+```
+
+### Connection
+There are two domains AssetDirector will connect to:
+* `launchermeta.mojang.com`
+* `resources.download.minecraft.net`
+
+Make sure there's nothing blocking access to these domains (like a firewall or the [NonUpdate](https://github.com/InfinityStudio/NonUpdate) mod).
+
+## Developer usage
+
+Asset downloading commands from `AssetDirector` are exposed through `AssetDirectorAPI`. Create a new ADConfig instance in your mod's FMLConstructionEvent, and use `addObject`, `addSoundEvent` etc. to request the assets you require. This ADConfig is initialized through the use of `AssetDirectorAPI.register(configVar)`.
