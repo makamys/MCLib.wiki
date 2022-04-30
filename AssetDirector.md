@@ -11,7 +11,9 @@ To be exact, AssetDirector will use the first directory matched in this list:
   * Otherwise, `<launcher's assets dir>/asset_director` is used.
 
 The directory used will be printed in the log during startup.
+
 #### Example
+With the official launcher:
 ```
 [19:52:19] [Client thread/INFO] [AssetDirector/]: Using directory C:\Users\(You)\AppData\Roaming\.minecraft\assets\asset_director
 ```
