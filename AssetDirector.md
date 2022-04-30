@@ -23,6 +23,11 @@ There are two domains AssetDirector will connect to:
 
 Make sure there's nothing blocking access to these domains (like a firewall or the [NonUpdate](https://github.com/InfinityStudio/NonUpdate) mod).
 
+### Overlay
+
+AssetDirector's `assets/objects` directory is overlaid on top of the launcher's `assets/objects` directory. This means if an object can already be found in the launcher's `assets/objects` directory, that copy will be used instead of downloading it again. AssetDirector will never write into the launcher's `assets/objects` directory, as this can cause issues with some launchers.
+
+Overlaying is not implemented for the manifest JSONs and the version jars, since the location of these is launcher-specific.
 ## Developer usage
 
 Asset downloading commands from `AssetDirector` are exposed through `AssetDirectorAPI`. Create a new ADConfig instance in your mod's FMLConstructionEvent, and use `addObject`, `addSoundEvent` etc. to request the assets you require. This ADConfig is initialized through the use of `AssetDirectorAPI.register(configVar)`.
