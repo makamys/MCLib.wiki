@@ -29,7 +29,7 @@ Make sure there's nothing blocking access to these domains (like a firewall or t
 
 AssetDirector's `assets/objects` directory is overlaid on top of the launcher's `assets/objects` directory. This means if an object can already be found in the launcher's `assets/objects` directory, that copy will be used instead of downloading it again. AssetDirector will never write into the launcher's `assets/objects` directory, as this can cause issues with some launchers.
 
-Overlaying is not implemented for the manifest JSONs and the version jars, since the location of these is launcher-specific.
+Overlaying is not implemented for the manifest JSONs and the version jars, since the location of these is launcher-specific - AssetDirector will always download its own copy for these.
 ## Developer usage
 
 Asset downloading commands from `AssetDirector` are exposed through `AssetDirectorAPI`. Create a new ADConfig instance in your mod's FMLConstructionEvent, and use `addObject`, `addSoundEvent` etc. to request the assets you require. This ADConfig is initialized through the use of `AssetDirectorAPI.register(configVar)`.
