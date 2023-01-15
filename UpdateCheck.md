@@ -28,4 +28,4 @@ public void preInit(FMLPreInitializationEvent event) {
 }
 ```
 
-Here `@UPDATE_URL@` is a URL to a [Forge update JSON file](https://mcforge.readthedocs.io/en/latest/gettingstarted/autoupdate/) that you have to host somewhere, like GitHub.
+Here `@UPDATE_URL@` is a URL to a [Forge update JSON file](https://docs.minecraftforge.net/en/1.12.x/gettingstarted/autoupdate/) that you have to host somewhere, like GitHub.
