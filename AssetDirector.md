@@ -33,6 +33,7 @@ Overlaying is not implemented for the manifest JSONs and the version jars, since
 
 ## Known issues
 
+* Old versions of Java (such as `1.8.0_51`) are not compatible, because they do not support the SSL cipher used by Mojang's resource server.
 * TLauncher deletes AssetDirector's directory on every launch, causing assets to get redownloaded every time. As a workaround, use a different launcher or change the directory location (see the [Directory](#Directory) section above).
 
 ## Developer usage
