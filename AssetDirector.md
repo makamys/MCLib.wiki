@@ -31,6 +31,11 @@ AssetDirector's `assets/objects` directory is overlaid on top of the launcher's 
 
 Overlaying is not implemented for the manifest JSONs and the version jars, since the location of these is launcher-specific - AssetDirector will always download its own copy for these.
 
+### JVM Flags
+
+* `-DassetDirector.dumpSoundsJson=true`: dump the dynamically generated `sounds.json` files to `.minecraft/asset_director/out/sounds-<version>.json`
+    * Useful for people creating resource packs.
+
 ## Known issues
 
 * TLauncher deletes AssetDirector's directory on every launch, causing assets to get redownloaded every time. As a workaround, use a different launcher or change the directory location (see the [Directory](#Directory) section above).
